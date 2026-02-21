@@ -9,14 +9,14 @@ import { HEROES } from '../mock-heroes';
 })
 export class HeroesComponent {
   heroes = HEROES;
+  selectedHero?: Hero;
 
-  constructor() {}
   hero: Hero = {
     id: 1,
     name: 'Windstorm',
   };
 
-  ngDoCheck() {
-    console.log('Это мы видим');
+  onSelect(hero: Hero): void {
+    this.selectedHero = hero;
   }
 }
