@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Hero } from '../hero.interface';
 import { HeroService } from '../hero.service';
 import { MessageService } from '../message.service';
@@ -8,7 +8,7 @@ import { MessageService } from '../message.service';
   templateUrl: './heroes.component.html',
   styleUrls: ['./heroes.component.scss'],
 })
-export class HeroesComponent implements OnInit {
+export class HeroesComponent implements OnInit, OnDestroy {
   heroes: Hero[] = [];
   selectedHero?: Hero;
 
@@ -18,6 +18,7 @@ export class HeroesComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    console.log('HEROES LIST INIT');
     this.getHeroes();
   }
 
@@ -28,7 +29,15 @@ export class HeroesComponent implements OnInit {
 
   getHeroes(): void {
     this.heroService.getHeroes().subscribe((heroes) => {
-      this.heroes = heroes
+      if (!heroes) {
+        return;
+      }
+
+      this.heroes = heroes;
     });
+  }
+
+  ngOnDestroy() {
+    console.log('HEROES LIST DELETED (DESTOYED)');
   }
 }
