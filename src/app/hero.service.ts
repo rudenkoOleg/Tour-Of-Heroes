@@ -3,12 +3,16 @@ import { Observable, of } from 'rxjs';
 import { Hero } from './hero.interface';
 import { HEROES } from './mock-heroes';
 import { MessageService } from './message.service';
+import { HttpClient } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root',
 })
 export class HeroService {
-  constructor(private messageService: MessageService) {}
+  constructor(
+    private messageService: MessageService,
+    private http: HttpClient,
+  ) {}
 
   getHeroes(): Observable<Hero[]> {
     const heroes = of(HEROES);
